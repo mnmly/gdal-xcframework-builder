@@ -3,13 +3,13 @@
 # can pull it indirectly via libtiff (which can be built with PNG
 # predictor support). Cheap to build; keep in the dep set.
 #
-# Upstream: https://github.com/glennrp/libpng
+# Upstream: https://github.com/pnggroup/libpng
 . "$(dirname "$0")/_common.sh"
 dep_common_setup "$@"
 
-VERSION="1.6.43"
-TAG="v1.6.43"
-URL="https://github.com/glennrp/libpng.git"
+VERSION="1.6.59"
+TAG="v1.6.59"
+URL="https://github.com/pnggroup/libpng.git"
 SRC_DIR="${SRC_BASE}/libpng-${VERSION}"
 
 dep_already_built libpng.a && exit 0

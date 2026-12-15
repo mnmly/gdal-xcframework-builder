@@ -39,7 +39,7 @@ verify-macos-baseline:
 
 check-version:
 	@if [ -z "$(GDAL_VERSION)" ]; then \
-		echo "Usage: make GDAL_VERSION=3.12.4 [xcframework|xcframework-ios|release|release-ios|verify-ios]"; \
+		echo "Usage: make GDAL_VERSION=3.13.4 [xcframework|xcframework-ios|release|release-ios|verify-ios]"; \
 		exit 1; \
 	fi
 

@@ -6,8 +6,8 @@
 . "$(dirname "$0")/_common.sh"
 dep_common_setup "$@"
 
-VERSION="3.13.0"
-TAG="3.13.0"
+VERSION="3.15.1"
+TAG="3.15.1"
 URL="https://github.com/libgeos/geos.git"
 SRC_DIR="${SRC_BASE}/geos-${VERSION}"
 

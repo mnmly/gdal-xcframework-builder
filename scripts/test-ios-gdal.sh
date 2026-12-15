@@ -58,8 +58,8 @@ gen_version_h() {
 # don't have to refactor build.sh to be source-safe.
 
 IOS_DEP_VERSIONS=(
-    "sqlite3:3.46.0" "expat:2.6.2" "libpng:1.6.43" "libjpeg:3.0.3"
-    "libtiff:4.6.0" "libgeotiff:1.7.3" "proj:9.4.0" "geos:3.13.0"
+    "sqlite3:3.55.0" "expat:2.11.0" "libpng:1.6.59" "libjpeg:3.2.1"
+    "libtiff:4.7.2" "libgeotiff:1.7.4" "proj:9.9.1" "geos:3.15.1"
 )
 ios_dep_prefix() {
     local sdk="$1" dep="$2" entry ver

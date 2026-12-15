@@ -8,8 +8,8 @@
 . "$(dirname "$0")/_common.sh"
 dep_common_setup "$@"
 
-VERSION="2.6.2"
-TAG="R_2_6_2"
+VERSION="2.11.0"
+TAG="R_2_11_0"
 URL="https://github.com/libexpat/libexpat.git"
 SRC_DIR="${SRC_BASE}/libexpat-${VERSION}"
 

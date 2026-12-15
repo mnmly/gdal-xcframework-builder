@@ -16,21 +16,26 @@ references `@rpath/libexpat.1.dylib` and `dylibbundler` needs a real file to
 copy. Installing the Homebrew expat satisfies it.
 
 GDAL's other build deps (proj, geos, libtiff, sqlite, etc.) come from Homebrew
-automatically via cmake's discovery. If `dylibbundler` ever prompts for another
-missing `@rpath/libfoo.dylib`, `brew install foo` and rerun.
+automatically via cmake's discovery. Before bundling, the build checks that
+every dylib in the dependency closure resolves and stops with a list of the
+ones that don't (dylibbundler is never left waiting at its prompt). For a
+missing `@rpath/libfoo.dylib`, `brew install foo` (or add its lib dir to
+`DYLIBBUNDLER_SEARCH_PATHS`); for a missing versioned file inside an installed
+keg, that keg is stale against an upgraded dependency — `brew upgrade` or
+`brew reinstall` the formula that links it, then rerun.
 
 ## Build
 
 ```sh
-make GDAL_VERSION=3.12.4 xcframework            # macOS + iOS (default)
-make GDAL_VERSION=3.12.4 BUILD_IOS=0 xcframework # macOS only
+make GDAL_VERSION=3.13.4 xcframework            # macOS + iOS (default)
+make GDAL_VERSION=3.13.4 BUILD_IOS=0 xcframework # macOS only
 ```
 
 Or directly:
 
 ```sh
-./build.sh 3.12.4               # macOS + iOS (default)
-BUILD_IOS=0 ./build.sh 3.12.4   # macOS only
+./build.sh 3.13.4               # macOS + iOS (default)
+BUILD_IOS=0 ./build.sh 3.13.4   # macOS only
 ```
 
 The default builds both macOS and iOS (device + simulator). Set `BUILD_IOS=0`
@@ -54,9 +59,9 @@ This will:
 ## Other targets
 
 ```sh
-make GDAL_VERSION=3.12.4 release           # macOS + iOS + gh release create
-make GDAL_VERSION=3.12.4 xcframework-ios   # explicit alias of the default
-make GDAL_VERSION=3.12.4 release-ios       # explicit alias for `release`
+make GDAL_VERSION=3.13.4 release           # macOS + iOS + gh release create
+make GDAL_VERSION=3.13.4 xcframework-ios   # explicit alias of the default
+make GDAL_VERSION=3.13.4 release-ios       # explicit alias for `release`
 make verify-ios                            # build + run verify/ios-sample
 make verify-macos-baseline                 # regression-diff against baseline
 make clean                                 # wipe work/

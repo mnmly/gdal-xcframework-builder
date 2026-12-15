@@ -6,8 +6,8 @@
 . "$(dirname "$0")/_common.sh"
 dep_common_setup "$@"
 
-VERSION="3.0.3"
-TAG="3.0.3"
+VERSION="3.2.1"
+TAG="3.2.1"
 URL="https://github.com/libjpeg-turbo/libjpeg-turbo.git"
 SRC_DIR="${SRC_BASE}/libjpeg-turbo-${VERSION}"
 

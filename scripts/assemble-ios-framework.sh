@@ -39,8 +39,8 @@ esac
 
 # Pinned versions (mirror scripts/deps/README.md).
 declare -A VERSIONS=(
-    [sqlite3]=3.46.0 [expat]=2.6.2 [libpng]=1.6.43 [libjpeg]=3.0.3
-    [libtiff]=4.6.0 [libgeotiff]=1.7.3 [proj]=9.4.0 [geos]=3.13.0
+    [sqlite3]=3.55.0 [expat]=2.11.0 [libpng]=1.6.59 [libjpeg]=3.2.1
+    [libtiff]=4.7.2 [libgeotiff]=1.7.4 [proj]=9.9.1 [geos]=3.15.1
 )
 prefix_of() { echo "${DEPS_CACHE}/$1-${VERSIONS[$1]}"; }
 

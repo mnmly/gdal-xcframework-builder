@@ -4,13 +4,13 @@
 # and RTREE enabled, so we control CFLAGS directly rather than wrestle
 # with the autoconf wrapper.
 #
-# Upstream: https://www.sqlite.org/2024/sqlite-autoconf-3460000.tar.gz
+# Upstream: https://www.sqlite.org/2026/sqlite-autoconf-3550000.tar.gz
 . "$(dirname "$0")/_common.sh"
 dep_common_setup "$@"
 
-VERSION="3.46.0"
-TARBALL_NAME="sqlite-autoconf-3460000"
-URL="https://www.sqlite.org/2024/${TARBALL_NAME}.tar.gz"
+VERSION="3.55.0"
+TARBALL_NAME="sqlite-autoconf-3550000"
+URL="https://www.sqlite.org/2026/${TARBALL_NAME}.tar.gz"
 SRC_DIR="${SRC_BASE}/${TARBALL_NAME}"
 
 dep_already_built libsqlite3.a && exit 0

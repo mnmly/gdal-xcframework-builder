@@ -2,7 +2,7 @@
 # Build gdal.xcframework (+ optionally proj.xcframework for iOS) from a tagged
 # GDAL release.
 #
-# Usage: ./build.sh <GDAL_VERSION>             e.g. ./build.sh 3.12.4
+# Usage: ./build.sh <GDAL_VERSION>             e.g. ./build.sh 3.13.4
 #        BUILD_IOS=0 ./build.sh <GDAL_VERSION>  skip iOS (macOS only — default is both)
 #        RELEASE=1 ./build.sh <GDAL_VERSION>    publish a gh release
 #
@@ -127,6 +127,10 @@ build_macos_slice() {
         -DCMAKE_BUILD_TYPE=Release
         -DCMAKE_OSX_ARCHITECTURES="${cmake_arch_flag}"
         -DCMAKE_CXX_FLAGS="-I/opt/homebrew/include"
+        # GDAL 3.13 started probing OpenMP. Homebrew libomp makes FindOpenMP
+        # report "-Xclang -fopenmp" as one token, which clang rejects; 3.12
+        # never used OpenMP, so keep it off rather than bundle libomp.
+        -DGDAL_USE_OPENMP=OFF
         "${driver_flags[@]}"
     )
 
@@ -286,14 +290,14 @@ build_macos_slice() {
 
 # Pinned versions — mirror scripts/deps/README.md and scripts/build-deps.sh.
 IOS_DEP_VERSIONS=(
-    "sqlite3:3.46.0"
-    "expat:2.6.2"
-    "libpng:1.6.43"
-    "libjpeg:3.0.3"
-    "libtiff:4.6.0"
-    "libgeotiff:1.7.3"
-    "proj:9.4.0"
-    "geos:3.13.0"
+    "sqlite3:3.55.0"
+    "expat:2.11.0"
+    "libpng:1.6.59"
+    "libjpeg:3.2.1"
+    "libtiff:4.7.2"
+    "libgeotiff:1.7.4"
+    "proj:9.9.1"
+    "geos:3.15.1"
 )
 
 ios_dep_prefix() {
@@ -378,6 +382,7 @@ build_ios_gdal() {
         -DEXPAT_INCLUDE_DIR="${expat}/include" \
         -DEXPAT_LIBRARY="${expat}/lib/libexpat.a" \
         -DGDAL_USE_CURL=OFF \
+        -DGDAL_USE_OPENMP=OFF \
         -DGDAL_USE_ICONV=ON \
         -DGDAL_USE_LIBXML2=ON \
         -DGDAL_USE_ZLIB=ON \

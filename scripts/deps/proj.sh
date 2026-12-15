@@ -10,8 +10,8 @@
 . "$(dirname "$0")/_common.sh"
 dep_common_setup "$@"
 
-VERSION="9.4.0"
-TAG="9.4.0"
+VERSION="9.9.1"
+TAG="9.9.1"
 URL="https://github.com/OSGeo/PROJ.git"
 SRC_DIR="${SRC_BASE}/proj-${VERSION}"
 

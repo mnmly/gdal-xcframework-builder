@@ -10,8 +10,8 @@
 . "$(dirname "$0")/_common.sh"
 dep_common_setup "$@"
 
-VERSION="1.7.3"
-TAG="1.7.3"
+VERSION="1.7.4"
+TAG="1.7.4"
 URL="https://github.com/OSGeo/libgeotiff.git"
 SRC_DIR="${SRC_BASE}/libgeotiff-${VERSION}"
 
