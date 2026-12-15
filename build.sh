@@ -203,14 +203,14 @@ build_macos_slice() {
     ############################################
     # dylibbundler is macOS-only by design (rewrites Mach-O install_names).
     # The iOS path uses static archives instead and must NOT reach here.
-    local search_flags=()
+    local search_dirs=()
     for p in ${DYLIBBUNDLER_SEARCH_PATHS}; do
-        [ -d "$p" ] && search_flags+=("-s" "$p")
+        [ -d "$p" ] && search_dirs+=("$p")
     done
-    dylibbundler -od -b -x "./${FW}/Versions/A/gdal" \
-        -d "./${FW}/Versions/A/Libraries/" \
-        -p "@loader_path/Libraries/" \
-        "${search_flags[@]}"
+    run_dylibbundler "./${FW}/Versions/A/gdal" \
+        "./${FW}/Versions/A/Libraries/" \
+        "@loader_path/Libraries/" \
+        "${search_dirs[@]}"
 
     # Dual-sqlite avoidance. gdal links to /usr/lib/libsqlite3.dylib (system),
     # but libspatialite (and potentially other bundled deps) pull in
