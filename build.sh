@@ -464,8 +464,21 @@ if [ -n "${SWIFT_PACKAGE_FRAMEWORKS_DIR:-}" ]; then
     fi
 fi
 
+# A dangling symlink makes SwiftPM refuse the archive ("symlink ... points
+# to a nonexistent target"), though Xcode accepts it.
+assert_no_dangling_links() {
+    local dangling
+    dangling="$(find "$1" -type l ! -exec test -e {} \; -print)"
+    if [ -n "${dangling}" ]; then
+        echo "dangling symlinks in $1:" >&2
+        echo "${dangling}" >&2
+        exit 1
+    fi
+}
+
 zip_and_checksum() {
     local name="$1"
+    assert_no_dangling_links "${OUTPUT_DIR}/${name}.xcframework"
     local zip="${name}.xcframework.zip"
     ( cd "${OUTPUT_DIR}" && rm -f "${zip}" \
         && ditto -c -k --sequesterRsrc --keepParent "${name}.xcframework" "${zip}" )

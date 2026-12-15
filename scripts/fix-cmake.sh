@@ -38,7 +38,9 @@ sed -i.bak \
 
 rm -f "${DEST}"/*.cmake.bak
 
-mkdir -p "${FRAMEWORK}/Versions/Current"
-ln -sf "../${FW_VERSION}/lib" "${FRAMEWORK}/Versions/Current/lib"
+# No Versions/Current/lib link here: Versions/Current already points at
+# ${FW_VERSION}, whose lib/ is a real directory, so `ln -sf` would create
+# ${FW_VERSION}/lib/lib -> ../${FW_VERSION}/lib, which dangles once build.sh
+# renames ${FW_VERSION} to A. Current/lib resolves through Current -> A.
 
 echo "fix-cmake: patched ${DEST}"
