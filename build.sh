@@ -131,6 +131,13 @@ build_macos_slice() {
         # report "-Xclang -fopenmp" as one token, which clang rejects; 3.12
         # never used OpenMP, so keep it off rather than bundle libomp.
         -DGDAL_USE_OPENMP=OFF
+        # No Parquet / Arrow Dataset: nothing downstream (SwiftPDAL, SwiftGDAL,
+        # WABF) reads GeoParquet, and bundling them drags in Homebrew's
+        # libparquet + thrift + re2 + absl, whose bottles can drift out of step
+        # (apache-arrow 25.0.1_7 links libthrift-0.24.0 after thrift moved to
+        # 0.25). 3.12.4 shipped them; from 3.13.4 they're out. Plain Arrow stays.
+        -DGDAL_USE_PARQUET=OFF
+        -DGDAL_USE_ARROWDATASET=OFF
         "${driver_flags[@]}"
     )
 

@@ -153,6 +153,8 @@ verify/               # baseline + ios-sample (gitignored)
 
 The same set as the original notes: `XLS`, `XLSX`, `VFK`, `CAD`. Edit `DISABLED_OGR_DRIVERS` in `config.sh` to change.
 
+The macOS build also leaves out GDAL's Parquet and Arrow Dataset support (`-DGDAL_USE_PARQUET=OFF -DGDAL_USE_ARROWDATASET=OFF`, from 3.13.4). Nothing downstream reads GeoParquet, and bundling it pulls in Homebrew's libparquet, thrift, re2 and absl. 3.12.4 releases included them.
+
 ## Codesigning
 
 `CODESIGN_IDENTITY` defaults to `-` (ad-hoc) when unset.
